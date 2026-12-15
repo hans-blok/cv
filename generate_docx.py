@@ -9,6 +9,7 @@ built from via main.py's macros.
 
 from pathlib import Path
 import yaml
+from main import load_engagements, courses_text
 from docx import Document
 from docx.shared import Pt, Inches, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH
@@ -19,7 +20,6 @@ from docx.opc.constants import RELATIONSHIP_TYPE as RT
 # Paths
 ROOT = Path(__file__).resolve().parent
 DATA_DIR = ROOT / "docs" / "data"
-ENGAGEMENTS_DIR = DATA_DIR / "engagements"
 OUTPUT_FILE = ROOT / "docs" / "assets" / "cv.docx"
 
 # Colors (matching docs/stylesheets/style.css)
@@ -47,17 +47,6 @@ def load_yaml(name):
     if not path.is_file():
         return None
     return yaml.safe_load(path.read_text(encoding='utf-8'))
-
-def load_engagements():
-    """All engagement records, newest first - same sort key as main.py's macro."""
-    if not ENGAGEMENTS_DIR.is_dir():
-        return []
-    files = sorted(
-        ENGAGEMENTS_DIR.glob("*.yml"),
-        key=lambda p: yaml.safe_load(p.read_text(encoding='utf-8'))["order"],
-        reverse=True,
-    )
-    return [yaml.safe_load(f.read_text(encoding='utf-8')) for f in files]
 
 def collect_expertise_tags(engagements):
     """Deduplicated tag list from engagement keywords + certification names -
@@ -368,7 +357,7 @@ def generate_docx():
         p = doc.add_paragraph()
         run = p.add_run(f"{group.get('period', '')}  ")
         run.font.color.rgb = GREY_TEXT
-        run = p.add_run(group.get("items_text", ""))
+        run = p.add_run(courses_text(group))
         p.paragraph_format.space_after = Pt(3)
 
     add_horizontal_line(doc)
@@ -382,7 +371,7 @@ def generate_docx():
             if group.get('period'):
                 run = p.add_run(f"{group['period']}  ")
                 run.font.color.rgb = GREY_TEXT
-            run = p.add_run(group.get("items_text", ""))
+            run = p.add_run(courses_text(group))
             p.paragraph_format.space_after = Pt(3)
         add_horizontal_line(doc)
 

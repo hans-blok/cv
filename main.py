@@ -4,6 +4,7 @@ This is the ONLY place technical logic lives for turning docs/data/**
 (plain YAML/Markdown content, safe for non-technical editors) into the
 HTML structure defined by templates/*.html (owns all CSS classes).
 """
+import re
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -24,15 +25,37 @@ def load_yaml(name):
     return yaml.safe_load((DATA_DIR / name).read_text(encoding="utf-8"))
 
 
+def load_engagement(path):
+    """One engagement from a Markdown file: YAML front matter (period,
+    organisation, role, keywords) plus `## Werkzaamheden` and
+    `## Belangrijkste prestaties` sections in the body."""
+    text = path.read_text(encoding="utf-8")
+    _, front, body = text.split("---\n", 2)
+    item = yaml.safe_load(front)
+    sections = {}
+    for chunk in re.split(r"^## +", body, flags=re.M)[1:]:
+        title, _, content = chunk.partition("\n")
+        sections[title.strip()] = content.strip()
+    item["activities"] = sections.get("Werkzaamheden", "")
+    item["achievements"] = sections.get("Belangrijkste prestaties", "")
+    return item
+
+
 def load_engagements():
-    """All engagement records, newest first, sorted by their explicit `order` field."""
-    eng_dir = DATA_DIR / "engagements"
-    files = sorted(
-        eng_dir.glob("*.yml"),
-        key=lambda p: yaml.safe_load(p.read_text(encoding="utf-8"))["order"],
-        reverse=True,
-    )
-    return [yaml.safe_load(f.read_text(encoding="utf-8")) for f in files]
+    """All engagements, newest first. The file name (YYYY_organisation.md)
+    is the only sort key."""
+    files = sorted((DATA_DIR / "opdrachten").glob("*.md"), reverse=True)
+    return [load_engagement(f) for f in files]
+
+
+def courses_text(group):
+    """Flat comma-separated text for one course group (name, institute, ...)."""
+    parts = []
+    for item in group["items"]:
+        parts.append(item["name"])
+        if item.get("institute"):
+            parts.append(item["institute"])
+    return ", ".join(parts)
 
 
 def define_env(env):
@@ -55,7 +78,7 @@ def define_env(env):
 
     @env.macro
     def render_courses(source):
-        groups = load_yaml(f"{source}.yml")
+        groups = [{"period": g["period"], "items_text": courses_text(g)} for g in load_yaml(f"{source}.yml")]
         return jinja_env.get_template("course_table.html").render(groups=groups)
 
     @env.macro

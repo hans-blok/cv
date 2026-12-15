@@ -55,31 +55,37 @@ Vrije Markdown-tekst die verschijnt in de sectie **PERSOONLIJK**.
 
 ```yaml
 - period: '2024'
-  items_text: Naam cursus, Instituut, Naam cursus 2, Instituut 2
+  items:
+  - {name: Naam cursus, institute: Instituut}
+  - {name: Naam cursus 2, institute: Instituut 2}
 ```
 
-Meerdere cursussen per jaar scheiden met een komma in `items_text`.  
+Eén item per cursus; `institute` is optioneel. Zet een naam met een komma tussen aanhalingstekens.
 `courses-short.yml` heeft dezelfde structuur en verschijnt onder **OVERIGE CURSUSSEN**.
 
 ### Certificeringen — `docs/data/certifications.yml`
 
 Zelfde structuur als `educations.yml`.
 
-### Opdrachten / werkervaring — `docs/data/engagements/`
+### Opdrachten / werkervaring — `docs/data/opdrachten/`
 
-Eén YAML-bestand per opdracht, bestandsnaam bepaalt de sorteervolgorde (bijv. `2026-heden.yml`):
+Eén Markdown-bestand per opdracht. De bestandsnaam `JJJJ_organisatie.md` (startjaar) bepaalt de volgorde: nieuwste bovenaan.
 
-```yaml
+```markdown
+---
 period: 2026 – heden
-order: 20260101          # getal voor sortering (hoog = bovenaan)
 organisation: Gemeente Utrecht
 role: Solution Architect Common Ground
-activities: |-
-  - Werkzaamheid 1.
-  - Werkzaamheid 2.
-achievements: |-
-  - Prestatie 1.
 keywords: Common Ground, GEMMA, PSA
+---
+## Werkzaamheden
+
+- Werkzaamheid 1.
+- Werkzaamheid 2.
+
+## Belangrijkste prestaties
+
+- Prestatie 1.
 ```
 
 Nieuw bestand toevoegen = nieuwe opdracht. Verwijder het bestand om de opdracht te verwijderen.

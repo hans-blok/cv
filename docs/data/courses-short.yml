@@ -1,2 +1,15 @@
 - period: ''
-  items_text: Mastering the Requirements Process (Volere), Woningfinanciering I, Prince 2 Foundation, Dimensionaal Modelleren voor Datawarehouses, Business English, Methode en technieken voor informatieanalyse, Informatiesysteem-architectuur, Functioneel ontwerp van administratieve systemen, Testen in de praktijk, Certificering Oracle SQL, PL/SQL Opleiding tot Oracle Developer, Entity Relationship Modelling, Database ontwerp
+  items:
+  - name: Mastering the Requirements Process (Volere)
+  - name: Woningfinanciering I
+  - name: Prince 2 Foundation
+  - name: Dimensionaal Modelleren voor Datawarehouses
+  - name: Business English
+  - name: Methode en technieken voor informatieanalyse
+  - name: Informatiesysteem-architectuur
+  - name: Functioneel ontwerp van administratieve systemen
+  - name: Testen in de praktijk
+  - name: Certificering Oracle SQL
+  - name: PL/SQL Opleiding tot Oracle Developer
+  - name: Entity Relationship Modelling
+  - name: Database ontwerp
