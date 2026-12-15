@@ -41,6 +41,10 @@ fields:
 
 Voeg `label`/`value`-paren toe of verwijder ze naar wens.
 
+### Kernexpertise — `docs/data/expertise.yml`
+
+`uitgelicht` bevat de handmatig gekozen kerntrefwoorden die bovenaan opvallen; `dekt` noemt trefwoorden die daardoor niet nog eens bij "Overige expertise" komen. Alle andere trefwoorden van de opdrachten en de certificeringen komen automatisch in de uitklapbare groep "Overige expertise".
+
 ### Persoonlijke tekst — `docs/data/personal-text.md`
 
 Vrije Markdown-tekst die verschijnt in de sectie **PERSOONLIJK**.
@@ -97,7 +101,7 @@ Nieuw bestand toevoegen = nieuwe opdracht. Verwijder het bestand om de opdracht 
 ### Afbeeldingen
 
 Zet in `docs/assets/img/`:
-- `logo-header.*` — logo linksboven in de sidebar (`.jpg` of `.png`)
+- `logo-header.*` — logo linksboven in de kop (`.jpg` of `.png`)
 - `profile-photo.*` — profielfoto (.jpg` of `.png`)
 
 ---

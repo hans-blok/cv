@@ -1,1 +1,7 @@
-{% if tags %}<div class="expertise-tags">{% for t in tags %}<span class="expertise-tag">{{ t }}</span>{% endfor %}</div>{% endif %}
+{% from 'uitklap.html' import uitklap %}
+<div class="expertise-tags expertise-tags--primair">{% for t in uitgelicht %}<span class="expertise-tag">{{ t }}</span>{% endfor %}</div>
+{%- if overig %}
+{%- set samenvatting %}<span class="engagement-org">Overige expertise</span>{% endset %}
+{%- set tags %}<div class="expertise-tags expertise-overig">{% for t in overig %}<span class="expertise-tag">{{ t }}</span>{% endfor %}</div>{% endset %}
+{{ uitklap(samenvatting, tags) }}
+{%- endif %}

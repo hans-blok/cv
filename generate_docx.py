@@ -7,9 +7,10 @@ round-tripping) - the same source of truth the MkDocs site itself is
 built from via main.py's macros.
 """
 
+import re
 from pathlib import Path
 import yaml
-from main import load_engagements, courses_text
+from main import load_engagements, courses_text, expertise_tags
 from docx import Document
 from docx.shared import Pt, Inches, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH
@@ -47,27 +48,6 @@ def load_yaml(name):
     if not path.is_file():
         return None
     return yaml.safe_load(path.read_text(encoding='utf-8'))
-
-def collect_expertise_tags(engagements):
-    """Deduplicated tag list from engagement keywords + certification names -
-    same algorithm as main.py's render_expertise_tags(), so the DOCX shows the
-    same Kernexpertise content as the site/PDF."""
-    seen = set()
-    tags = []
-
-    def add(raw):
-        tag = (raw or "").strip()
-        key = tag.lower()
-        if tag and key not in seen:
-            seen.add(key)
-            tags.append(tag)
-
-    for engagement in engagements:
-        for kw in (engagement.get("keywords") or "").split(","):
-            add(kw)
-    for cert in load_yaml("certifications.yml") or []:
-        add(cert.get("name", ""))
-    return tags
 
 def md_bullets_to_docx_text(text):
     """Normalize migrated content ('- ' Markdown bullets, trailing hard-break
@@ -121,7 +101,7 @@ def set_cell_shading(cell, hex_color):
 def add_section_title(doc, title):
     """Add section title (dark, uppercase, bold)"""
     p = doc.add_paragraph()
-    p.add_run(title.upper()).font.color.rgb = TEXT_PRIMARY
+    p.add_run(title).font.color.rgb = TEXT_PRIMARY
     p.runs[0].font.bold = True
     p.runs[0].font.size = Pt(11)
     p.space_after = Pt(6)
@@ -192,7 +172,13 @@ def add_text_with_breaks(paragraph, text):
     lines = text.split('\n')
     for i, line in enumerate(lines):
         if line.strip():
-            paragraph.add_run(line.strip())
+            # Markdown-links [tekst](url) worden echte hyperlinks
+            pos = 0
+            for m in re.finditer(r'\[([^\]]+)\]\(([^)]+)\)', line.strip()):
+                paragraph.add_run(line.strip()[pos:m.start()])
+                add_hyperlink(paragraph, m.group(2), m.group(1))
+                pos = m.end()
+            paragraph.add_run(line.strip()[pos:])
             if i < len(lines) - 1:
                 paragraph.add_run('\n')
 
@@ -213,7 +199,7 @@ def generate_docx():
     # Set default font
     style = doc.styles['Normal']
     font = style.font
-    font.name = 'Segoe UI'
+    font.name = 'Open Sans'
     font.size = Pt(11)
 
     # Set margins
@@ -228,7 +214,7 @@ def generate_docx():
     personal = load_yaml("personal-data.yml") or {}
     fields = personal.get("fields", [])
 
-    add_section_title(doc, 'PERSOONLIJKE GEGEVENS')
+    add_section_title(doc, 'Persoonlijke gegevens')
 
     # Contact list (left) + photo (right), in a single borderless row - site's
     # sidebar has no direct DOCX equivalent, but a recruiter reading a
@@ -295,11 +281,14 @@ def generate_docx():
 
     # Kernexpertise (deduplicated tags - same source/order as the site's Kernexpertise block)
     engagements = load_engagements()
-    tags = collect_expertise_tags(engagements)
+    uitgelicht, overig = expertise_tags()
 
-    if tags:
-        add_section_title(doc, 'KERNEXPERTISE')
-        add_tag_grid(doc, tags)
+    if uitgelicht:
+        add_section_title(doc, 'Kernexpertise')
+        add_tag_grid(doc, uitgelicht)
+        if overig:
+            add_detail_label(doc, "Overige expertise")
+            add_tag_grid(doc, overig)
         doc.add_paragraph().paragraph_format.space_after = Pt(3)
         add_horizontal_line(doc)
 
@@ -318,7 +307,7 @@ def generate_docx():
 
     # Achtergrond (Opleidingen + Belangrijkste certificeringen, merged like the site's
     # collapsed "Achtergrond" block - always shown here since DOCX has no accordion)
-    add_section_title(doc, 'ACHTERGROND')
+    add_section_title(doc, 'Achtergrond')
 
     educations = load_yaml("educations.yml") or []
     if educations:
@@ -350,7 +339,7 @@ def generate_docx():
     add_horizontal_line(doc)
 
     # Courses
-    add_section_title(doc, 'CURSUSSEN')
+    add_section_title(doc, 'Cursussen')
     courses = load_yaml("courses.yml") or []
 
     for group in courses:
@@ -365,7 +354,7 @@ def generate_docx():
     # Overige cursussen
     courses_short = load_yaml("courses-short.yml") or []
     if courses_short:
-        add_section_title(doc, 'OVERIGE CURSUSSEN')
+        add_section_title(doc, 'Overige cursussen')
         for group in courses_short:
             p = doc.add_paragraph()
             if group.get('period'):
@@ -376,7 +365,7 @@ def generate_docx():
         add_horizontal_line(doc)
 
     # Werkervaring (Engagements)
-    add_section_title(doc, 'WERKERVARING')
+    add_section_title(doc, 'Werkervaring')
 
     if engagements:
         for eng in engagements:

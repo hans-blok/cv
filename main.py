@@ -60,25 +60,31 @@ def courses_text(group):
 
 
 def expertise_tags():
-    """Deduplicated tag list from every engagement's keywords plus every
-    certification name - a single scannable summary derived entirely from
-    existing content, nothing hand-authored twice."""
+    """Twee groepen: handmatig gekozen kernexpertise (expertise.yml) en de rest,
+    afgeleid uit de trefwoorden van de opdrachten plus de certificeringen,
+    zonder dubbelen en zonder wat al door een uitgelicht trefwoord gedekt is."""
+    config = load_yaml("expertise.yml")
+    uitgelicht = [item["tag"] for item in config["uitgelicht"]]
+    gedekt = {t.lower() for t in uitgelicht}
+    for item in config["uitgelicht"]:
+        gedekt.update(d.lower() for d in item.get("dekt", []))
+
     seen = set()
-    tags = []
+    overig = []
 
     def add(raw):
         tag = (raw or "").strip()
         key = tag.lower()
-        if tag and key not in seen:
+        if tag and key not in seen and key not in gedekt:
             seen.add(key)
-            tags.append(tag)
+            overig.append(tag)
 
     for engagement in load_engagements():
         for kw in (engagement.get("keywords") or "").split(","):
             add(kw)
     for cert in load_yaml("certifications.yml") or []:
         add(cert.get("name", ""))
-    return tags
+    return uitgelicht, overig
 
 
 def render(template, **context):
@@ -97,10 +103,11 @@ def define_env(env):
         if soort == "profiel":
             return render("personal_data.html", **load_yaml(sectie["bron"]))
         if soort == "expertise":
-            return render("expertise_tags.html", tags=expertise_tags())
+            uitgelicht, overig = expertise_tags()
+            return render("expertise_tags.html", uitgelicht=uitgelicht, overig=overig)
         if soort == "tekst":
             text = (DATA_DIR / sectie["bron"]).read_text(encoding="utf-8")
-            return f"<div class='tekstblok'>{env.render(text)}</div>"
+            return f"<div class='tekstblok tekst-md'>{md.markdown(env.render(text).strip())}</div>"
         if soort == "tabellen":
             return "\n".join(
                 f"<div class=\"engagement-detail-item\"><div class=\"detail-label\">{t['label']}</div>"

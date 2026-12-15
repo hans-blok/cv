@@ -1,2 +1,3 @@
-{% for link in links %}<a href="{{ link.url }}" class="contact-link" data-type="{{ link.type }}" title="{{ link.title }}"><span class="contact-text">{{ link.label }}</span></a>
-{% endfor %}
+{%- macro schakel(link) %}<a href="{{ link.url }}" class="contact-link" data-type="{{ link.type }}" title="{{ link.title }}"><span class="contact-text">{{ link.label }}</span></a>{% endmacro -%}
+<div class="contact-row">{% for link in links if link.type not in ['phone', 'email'] %}{{ schakel(link) }}{% endfor %}</div>
+<div class="contact-row">{% for link in links if link.type in ['phone', 'email'] %}{{ schakel(link) }}{% endfor %}</div>

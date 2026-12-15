@@ -7,21 +7,21 @@
 # open_eerste: bij `opdrachten`: aantal nieuwste opdrachten dat open staat
 sections:
   - id: persoonlijke-gegevens
-    title: PERSOONLIJKE GEGEVENS
+    title: Persoonlijke gegevens
     type: profiel
     bron: personal-data.yml
 
   - id: kernexpertise
-    title: KERNEXPERTISE
+    title: Kernexpertise
     type: expertise            # afgeleid: trefwoorden van de opdrachten + certificeringen
 
   - id: persoonlijk
-    title: PERSOONLIJK
+    title: Persoonlijk
     type: tekst
     bron: personal-text.md
 
   - id: achtergrond
-    title: ACHTERGROND
+    title: Achtergrond
     type: tabellen
     inklapbaar: true
     label: Opleidingen en belangrijkste certificeringen
@@ -30,20 +30,20 @@ sections:
       - {label: Belangrijkste certificeringen, bron: certifications.yml}
 
   - id: cursussen
-    title: CURSUSSEN
+    title: Cursussen
     type: cursussen
     bron: courses.yml
     inklapbaar: true
     label: Bekijk gevolgde cursussen
 
   - id: overige-cursussen
-    title: OVERIGE CURSUSSEN
+    title: Overige cursussen
     type: cursussen
     bron: courses-short.yml
     inklapbaar: true
     label: Bekijk overige cursussen
 
   - id: werkervaring
-    title: WERKERVARING
+    title: Werkervaring
     type: opdrachten
     open_eerste: 2

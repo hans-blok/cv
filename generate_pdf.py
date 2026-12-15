@@ -85,11 +85,13 @@ def generate_pdf():
     # Remove title to prevent it showing in PDF header
     html_content = re.sub(r'<title>.*?</title>', '<title></title>', html_content, flags=re.IGNORECASE)
     
-    print("✓ Sidebar kept in PDF (download button will be hidden via CSS)")
+    print("✓ Kop met contactregel blijft in de PDF (downloadknoppen worden via CSS verborgen)")
     
     # Read the CSS file and inline it for PDF
     css_file = SITE_DIR / "stylesheets" / "style.css"
     css_content = css_file.read_text(encoding='utf-8') if css_file.exists() else ""
+    # De CSS staat in de HTML in de sitemap-root: lettertypepaden relatief aan die map maken
+    css_content = css_content.replace('../assets/', 'assets/')
 
     # Find and replace any CSS link tag with inline CSS
     css_link_pattern = r"<link rel=[\"']stylesheet[\"'] href=[\"'][^\"']*style\.css[^\"']*[\"']>"
@@ -142,75 +144,37 @@ def generate_pdf():
             padding: 0 !important;
         }
 
-        /* Container: keep flex layout, remove auto-centering and max-width */
+        /* Container: geen centrering of maximale breedte in de PDF */
         .container {
-            display: flex !important;
-            flex-direction: row !important;
             margin: 0 !important;
-            padding: 8px 0 0 0 !important;
+            padding: 0 !important;
             max-width: none !important;
-            align-items: flex-start !important;
-            gap: 20px !important;
         }
 
-        /* Sidebar: remove sticky positioning, strip all borders, add only right separator */
-        .urls-sidebar {
-            position: static !important;
-            top: auto !important;
-            align-self: flex-start !important;
-            width: 155px !important;
-            min-width: 155px !important;
-            flex-shrink: 0 !important;
-            padding: 0 16px 0 0 !important;
-            margin: 0 !important;
-            border: none !important;
-            border-right: 1px solid #c8c8c8 !important;
-            background: transparent !important;
-            gap: 5px !important;
-        }
-
-        /* Sidebar logo */
-        .sidebar-logo {
+        /* Kop: compact en zonder downloadknoppen */
+        .site-header {
+            padding: 0 0 10px !important;
             margin-bottom: 14px !important;
         }
 
-        .sidebar-logo-img {
-            max-width: 130px !important;
-            max-height: 80px !important;
+        .header-logo {
+            height: 56px !important;
         }
 
-        /* Sidebar contact links: compact for print */
+        .header-downloads {
+            display: none !important;
+        }
+
         .contact-link {
-            font-size: 0.77em !important;
+            font-size: 0.8em !important;
             padding: 2px 0 !important;
             gap: 5px !important;
-            border-radius: 0 !important;
             background: transparent !important;
         }
 
         .contact-link::before {
             width: 15px !important;
             height: 15px !important;
-            flex-shrink: 0 !important;
-        }
-
-        /* Main content: no extra padding needed, flex takes care of spacing */
-        .main-content {
-            flex: 1 !important;
-            min-width: 0 !important;
-        }
-
-        /* Sections 2+ and separators: extend full width (under sidebar area) */
-        .main-content > section:not(:first-child),
-        .main-content > .block-sep {
-            margin-left: -175px !important;
-            width: calc(100% + 175px) !important;
-            box-sizing: border-box !important;
-        }
-
-        /* Hide download button in PDF */
-        .pdf-download-btn {
-            display: none !important;
         }
     </style>
     <script>

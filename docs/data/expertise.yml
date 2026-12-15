@@ -1,0 +1,12 @@
+# Kernexpertise bovenaan: je sterkste, actuele trefwoorden (handmatig gekozen).
+# Alle andere trefwoorden van de opdrachten en je certificeringen komen automatisch
+# in de uitklapbare groep "Overige expertise".
+# dekt: trefwoorden die al door een uitgelicht trefwoord gedekt worden en niet nog eens bij Overig komen.
+uitgelicht:
+  - tag: Common Ground
+  - tag: Zaakgericht werken
+  - tag: Datamodelleren met AI
+  - tag: API-architectuur
+    dekt: [NL API Strategie, API-Gateway]
+  - tag: ArchiMate
+    dekt: [ArchiMate® 3]
