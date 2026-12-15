@@ -2,7 +2,7 @@
 period: 2026 – heden
 organisation: Gemeente Utrecht
 role: Solution Architect Common Ground
-keywords: Common Ground, GEMMA, PSA, Federatieve Service Connectiviteit (FSC), NL API Strategie, Zaakgericht werken, BiZZdesign, leveranciersmanagement, Digitalisering overheid
+keywords: Common Ground, GEMMA, PSA, Federatieve Service Connectiviteit (FSC), NL API Strategie, Zaakgericht werken, BiZZdesign, Digitalisering overheid, AI voor Architecten, MIM
 ---
 ## Werkzaamheden
 

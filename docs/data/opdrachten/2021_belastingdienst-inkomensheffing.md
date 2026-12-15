@@ -2,7 +2,7 @@
 period: 2021 – 2024
 organisation: Belastingdienst (Inkomensheffing)
 role: Solution architect
-keywords: Service Oriented Architecture, SAFE, migratie monolithisch systeem naar microservices, micro frontend, IAM
+keywords: Service Oriented Architecture, SAFE, migratie monolithisch systeem naar microservices, micro frontend
 ---
 ## Werkzaamheden
 

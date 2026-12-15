@@ -2,7 +2,7 @@
 period: 2020 – 2021
 organisation: Belastingdienst (Omzetbelasting)
 role: Lead Architect programma
-keywords: Service Oriented Architecture, SAFE, migratie monolithisch systeem naar microservices, micro frontend, IAM
+keywords: Service Oriented Architecture, SAFE, migratie monolithisch systeem naar microservices, micro frontend
 ---
 ## Werkzaamheden
 
