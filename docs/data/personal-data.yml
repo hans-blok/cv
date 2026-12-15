@@ -1,9 +1,7 @@
 photo: assets/img/profile-photo.jpg
 fields:
 - label: Naam
-  value: Johannes Blok
-- label: Roepnaam
-  value: Hans
+  value: Johannes (Hans) Blok
 - label: Woonplaats
   value: Wijk bij Duurstede
 - label: Geboortedatum

@@ -6,9 +6,31 @@
   --bg-primary: #fff;
   --sep-block: #b2bec3;       /* RULE 15: lines between blocks */
   --sep-course: #dfe6e9;      /* RULE 16: lines between courses */
-  --font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  --font-size: 11pt;
+  --font-family: "Open Sans", Arial, sans-serif;
+  --font-size: 16px;
   --max-width: 960px;
+}
+
+@font-face {
+  font-family: "Open Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/open-sans-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Open Sans";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../assets/fonts/open-sans-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Open Sans";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/fonts/open-sans-700.woff2") format("woff2");
 }
 
 /* Logo area - RULE 11 */
@@ -53,7 +75,7 @@ body {
   font-size: var(--font-size);
   color: var(--text-primary);
   background: var(--bg-primary);
-  line-height: 1.15;           /* RULE 8: line-height in blocks */
+  line-height: 1.5;            /* RULE 8: line-height in blocks */
   font-weight: 400;            /* RULE 14: none of the content is bold */
 }
 
@@ -61,59 +83,58 @@ body {
 .container {
   max-width: var(--max-width);
   margin: 0 auto;
-  padding-top: 0;
-  padding-left: 12px;
-  padding-right: 12px;
-  display: flex;
-  gap: 16px;                   /* Smaller gap for URLs closer to content */
-  align-items: flex-start;
+  padding: 0 12px;
 }
 
 .main-content {
+  min-width: 0;
+}
+
+/* Compacte kop: logo, contactregel en downloads */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  padding: 8px 0 20px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--sep-course);
+}
+
+.header-logo {
+  height: 72px;
+  width: auto;
+}
+
+.header-contact {
+  display: grid;
+  grid-template-columns: repeat(3, max-content);   /* kolommen lopen door over beide regels: iconen staan strak onder elkaar */
+  column-gap: 24px;
+  row-gap: 2px;
+  justify-content: start;
   flex: 1;
   min-width: 0;
 }
 
-/* URLs Sidebar combined styles */
-.urls-sidebar {
-  width: 200px;
-  flex-shrink: 0;
+.header-downloads {
   display: flex;
   flex-direction: column;
+  align-items: stretch;
+  text-align: center;
   gap: 8px;
-  padding: 0;
-  background: transparent;
-  position: sticky;
-  top: 20px;
-  align-self: flex-start;
+  margin-left: auto;
 }
 
-/* Logo in sidebar */
-.sidebar-logo {
-  text-align: left;
-  margin-bottom: 20px;
-}
-
-.sidebar-logo-img {
-  max-width: 100%;
-  height: auto;
-  max-height: 120px;
-}
-
-/* PDF Download button in sidebar */
 .pdf-download-btn {
   display: inline-block;
-  width: 100%;
-  padding: 10px 16px;
-  margin-bottom: 12px;
+  padding: 8px 16px;
   background-color: #0A66C2;
   color: white;
-  text-align: center;
   text-decoration: none;
   border-radius: 4px;
-  font-weight: 500;
+  font-weight: 600;
+  font-size: 0.9em;
   transition: background-color 0.2s;
-  box-sizing: border-box;
 }
 
 .pdf-download-btn:hover {
@@ -121,14 +142,24 @@ body {
   color: white;
 }
 
-.pdf-download-btn::before {
-  content: '📄 ';
-  margin-right: 4px;
+.contact-row {
+  display: contents;
+}
+
+.pdf-download-btn--secondair {
+  background-color: #fff;
+  color: #0A66C2;
+  border: 1px solid #0A66C2;
+}
+
+.pdf-download-btn--secondair:hover {
+  background-color: #e8f1fb;
+  color: #004182;
 }
 
 /* Contact links with icon and text */
 .contact-link {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 8px;
   padding: 6px 8px;
@@ -165,6 +196,10 @@ body {
   margin-bottom: 12px;
 }
 
+.tekst-md {
+  white-space: normal;
+}
+
 /* Block structure */
 .block {
   margin-bottom: 0;
@@ -174,10 +209,9 @@ body {
 /* RULE 3: Block titles - uppercase, grey, bold */
 .block-title {
   font-weight: 700;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  margin: 0 0 6px 0;
-  font-size: inherit;   /* neutralize default <h2> sizing - visual style unaffected by tag */
+  color: var(--text-primary);
+  margin: 0 0 12px 0;
+  font-size: 1.25em;
   font-family: inherit;
   line-height: inherit;
 }
@@ -185,8 +219,8 @@ body {
 /* RULE 15 & RULE 17: Block separator lines with symmetric spacing */
 .block-sep {
   height: 1px;
-  background: var(--sep-block);
-  margin: 12px 0;              /* RULE 17: equal spacing above and below */
+  background: var(--sep-course);
+  margin: 32px 0;              /* RULE 17: equal spacing above and below */
 }
 
 /* Table base styles */
@@ -244,6 +278,25 @@ td.value {
   gap: 6px 8px;
 }
 
+.expertise-tags--primair {
+  gap: 8px 10px;
+}
+
+.expertise-tags--primair .expertise-tag {
+  background: #0A66C2;
+  color: #fff;
+  font-size: 1em;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 16px;
+}
+
+.expertise-overig .expertise-tag {
+  background: transparent;
+  border: 1px solid var(--sep-course);
+  color: var(--text-muted);
+}
+
 .expertise-tag {
   display: inline-block;
   padding: 3px 10px;
@@ -252,6 +305,16 @@ td.value {
   color: var(--text-primary);
   font-size: 0.85em;
   font-weight: 400;
+}
+
+/* Persoonlijke gegevens: compacte regels, niet hoger dan nodig naast de foto */
+.personal-table td {
+  padding-top: 3px;
+  padding-bottom: 3px;
+}
+
+.personal-table .tekstblok p {
+  margin: 0;
 }
 
 /* Personal block */
@@ -443,7 +506,7 @@ td.value {
   margin: 0;
   padding: 0;
   font-family: inherit;
-  line-height: 1.4;            /* RULE 8: line spacing */
+  line-height: 1.5;            /* RULE 8: line spacing */
   font-weight: 400;            /* RULE 14: content not bold */
 }
 
@@ -468,22 +531,12 @@ td.value {
 
 /* Responsive design - RULE 10 */
 @media (max-width: 900px) {
-  .container {
-    flex-direction: column;
-    gap: 16px;
+  .header-contact {
+    grid-template-columns: max-content;
   }
-  
-  .urls-sidebar {
-    width: 100%;
-    position: static;
-    order: -1;
-    border-top: 1px solid var(--sep-block);
-    border-bottom: 1px solid var(--sep-block);
-    padding: 12px 0;
-  }
-  
-  .main-content {
-    width: 100%;
+
+  .header-downloads {
+    margin-left: 0;
   }
   
   .profile-photo {
@@ -491,10 +544,6 @@ td.value {
     height: 96px;
     flex: 0 0 96px;
     object-position: center top;
-  }
-  
-  .container {
-    padding-top: 32px;
   }
   
   .site-logo {
@@ -506,7 +555,7 @@ td.value {
 @media (max-width: 700px) {
   body {
     margin: 8px;
-    font-size: 10.5pt;
+    font-size: 16px;
   }
   
   /* Education/courses/certifications tables: vertical layout */
@@ -646,7 +695,4 @@ td.value {
     border-bottom: 1px solid var(--sep-course);
   }
   
-  .container {
-    padding-top: 16px;
-  }
 }

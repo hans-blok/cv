@@ -4,18 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{{ site.page_title }}</title>
+<link rel="icon" type="image/png" href="assets/fonts/logo-mark.png">
 {% for css in config.extra_css %}
 <link rel="stylesheet" href="{{ css|url }}?v={{ build_date_utc.strftime('%Y%m%d%H%M%S') }}">
 {% endfor %}
 </head>
 <body>
 <div class='container'>
-<aside class="urls-sidebar">
-<div class="sidebar-logo"><img src="{{ site.logo }}" alt="Logo" class="sidebar-logo-img"/></div>
-<a href="assets/cv.pdf" class="pdf-download-btn" download="{{ site.download_name }} - {{ publicatiedatum_iso }}.pdf">Download PDF</a>
-<a href="assets/cv.docx" class="pdf-download-btn" download="{{ site.download_name }} - {{ publicatiedatum_spaced }}.docx">Download DOCX</a>
-{{ contact_sidebar_html }}
-</aside>
+<header class="site-header">
+<img src="{{ site.logo }}" alt="The Future Group" class="header-logo"/>
+<nav class="header-contact" aria-label="Contact">{{ contact_sidebar_html }}</nav>
+<div class="header-downloads">
+<a href="assets/cv.pdf" class="pdf-download-btn" download="{{ site.download_name }} - {{ publicatiedatum_iso }}.pdf">Download cv (PDF)</a>
+<a href="assets/cv.docx" class="pdf-download-btn pdf-download-btn--secondair" download="{{ site.download_name }} - {{ publicatiedatum_spaced }}.docx">Download cv (Word)</a>
+</div>
+</header>
 <div class='main-content'>
 {{ page.content }}
 </div>
