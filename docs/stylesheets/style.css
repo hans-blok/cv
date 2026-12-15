@@ -303,7 +303,8 @@ td.value {
   margin-bottom: 8px;
 }
 
-/* Engagement collapsible items - RULE 20 */
+/* Uitklapblokken - RULE 20. Native <details>/<summary>: bediening met toetsenbord,
+   schermlezer en aanraking komt van de browser; open/dicht staat in het attribuut `open`. */
 .engagement-item {
   margin-bottom: 14px;
   border-bottom: 1px solid var(--sep-course);
@@ -311,23 +312,32 @@ td.value {
 }
 
 .engagement-summary {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  display: block;
   cursor: pointer;
   padding: 8px 4px;
   border-radius: 4px;
   transition: background-color 0.2s;
   user-select: none;
+  list-style: none;
+}
+
+.engagement-summary::-webkit-details-marker {
+  display: none;
 }
 
 .engagement-summary:hover {
   background-color: #f5f5f5;
 }
 
-.engagement-summary:focus {
+.engagement-summary:focus-visible {
   outline: 2px solid #0A66C2;
   outline-offset: 2px;
+}
+
+.engagement-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .engagement-toggle {
@@ -338,7 +348,7 @@ td.value {
   min-width: 12px;
 }
 
-.engagement-summary[aria-expanded="true"] .engagement-toggle {
+.engagement-item[open] > .engagement-summary .engagement-toggle {
   transform: rotate(90deg);
 }
 
@@ -370,33 +380,43 @@ td.value {
   flex-shrink: 0;
 }
 
+/* Trefwoorden onder de regel zolang het blok dicht is */
 .engagement-teaser {
   color: var(--text-muted);
   font-size: 0.85em;
-  padding-left: 128px;
-  margin-top: -4px;
-  margin-bottom: 6px;
+  padding-left: 124px;
+  margin-top: -2px;
+}
+
+/* Verborgen zodra het blok open is: dezelfde trefwoorden staan dan al bij Trefwoorden */
+.engagement-item[open] .engagement-teaser {
+  display: none;
 }
 
 .engagement-details {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.3s ease;
-  padding: 0 0 0 20px;
+  padding: 12px 0 0 20px;
 }
 
-/* General-sibling (~), not adjacent (+): the optional .engagement-teaser
-   (shown for collapsed items) sits between .engagement-summary and
-   .engagement-details, which broke the adjacent-sibling match. */
-.engagement-summary[aria-expanded="true"] ~ .engagement-details {
-  max-height: 2000px;
-  padding-top: 12px;
+/* Uitklapanimatie waar de browser dat ondersteunt; elders klapt het blok direct open. */
+@supports (interpolate-size: allow-keywords) {
+  :root {
+    interpolate-size: allow-keywords;
+  }
+  .engagement-item::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition: block-size 0.3s ease, content-visibility 0.3s allow-discrete;
+  }
+  .engagement-item[open]::details-content {
+    block-size: auto;
+  }
 }
 
-/* Hide the teaser once expanded - the same keywords already appear in the
-   full Trefwoorden detail below, no need to show them twice. */
-.engagement-summary[aria-expanded="true"] ~ .engagement-teaser {
-  display: none;
+@media (prefers-reduced-motion: reduce) {
+  .engagement-item::details-content,
+  .engagement-toggle {
+    transition: none;
+  }
 }
 
 .engagement-detail-item {
@@ -532,8 +552,9 @@ td.value {
     max-height: 90px;
   }
   
-  /* Engagement: smartphone vertical layout */
-  .engagement-summary {
+  /* Engagement: smartphone vertical layout; samenvatting >= 44px hoog om aan te tikken */
+  .engagement-row {
+    min-height: 28px;
     display: flex;
     align-items: flex-start;
     padding: 8px 4px;
@@ -574,7 +595,7 @@ td.value {
   }
 
   .engagement-teaser {
-    padding-left: 24px;
+    padding-left: 20px;
   }
   
   /* Education: place on new line, description stays under name */

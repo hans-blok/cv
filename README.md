@@ -18,6 +18,10 @@ Volledige build (site + PDF + DOCX): `.\build.ps1` (of `build.bat`).
 
 ---
 
+## Indeling van de pagina — `docs/data/cv.yml`
+
+Volgorde, titels en ids van de onderdelen, welke onderdelen uitklapbaar zijn (`inklapbaar`, `label`) en welke bij het openen open staan (`open`; bij werkervaring `open_eerste`, het aantal nieuwste opdrachten). `docs/cv.md` bevat alleen `{{ render_cv() }}`. Vaste teksten van het paginaschil (titel, logo, naam van de downloads) staan in `docs/data/site.yml`.
+
 ## Inhoud aanpassen
 
 Alle CV-inhoud staat in `docs/data/`. Wijzig de bestanden en genereer daarna opnieuw (zie onderaan).

@@ -1,0 +1,6 @@
+{#- Eén uitklapblok (native <details>): toetsenbord, schermlezer en mobiel werken zonder eigen JavaScript.
+    samenvatting: HTML voor de zichtbare regel; teaser: tekst onder de regel zolang het blok dicht is;
+    inhoud: HTML van het uitklapdeel; open: standaard open; id: ankerlink (optioneel). -#}
+{% macro uitklap(samenvatting, inhoud, open=false, teaser="", id="") -%}
+<details class="engagement-item"{% if id %} id="{{ id }}"{% endif %}{% if open %} open{% endif %}><summary class="engagement-summary"><div class="engagement-row"><span class="engagement-toggle" aria-hidden="true">▶</span><div class="engagement-summary-content">{{ samenvatting }}</div></div>{% if teaser %}<div class="engagement-teaser">{{ teaser }}</div>{% endif %}</summary><div class="engagement-details">{{ inhoud }}</div></details>
+{%- endmacro %}
