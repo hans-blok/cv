@@ -35,15 +35,6 @@ def load_engagements():
     return [yaml.safe_load(f.read_text(encoding="utf-8")) for f in files]
 
 
-def compute_experience_years(engagements):
-    """Years since the earliest engagement's start year - a single computed
-    number, so it never has to be hand-maintained in sync with the data."""
-    years = [e["order"] // 10000 for e in engagements if e.get("order")]
-    if not years:
-        return None
-    return datetime.now().year - min(years)
-
-
 def define_env(env):
     """mkdocs-macros-plugin hook: registers macros usable as {{ macro() }} in docs/*.md"""
 
@@ -51,13 +42,6 @@ def define_env(env):
     def render_personal_data():
         data = load_yaml("personal-data.yml")
         return jinja_env.get_template("personal_data.html").render(**data)
-
-    @env.macro
-    def experience_years():
-        """Years since the earliest engagement's start year. Not currently
-        wired into any template/page - available to call from docs/*.md or a
-        template (e.g. {{ experience_years() }}) if/when wanted."""
-        return compute_experience_years(load_engagements())
 
     @env.macro
     def render_personal_text():

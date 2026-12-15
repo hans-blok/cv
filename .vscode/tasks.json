@@ -20,7 +20,7 @@
                 "reveal": "always",
                 "panel": "shared"
             },
-            "detail": "Bouwt de site vanuit docs/includes/*.md en genereert cv.pdf en cv.docx in docs/assets/."
+            "detail": "Bouwt de site vanuit docs/data/ en genereert cv.pdf en cv.docx in docs/assets/."
         }
     ]
 }

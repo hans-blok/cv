@@ -1,5 +1,5 @@
-# CV HTML Builder
-CV gerealiseerd met de CV HTML Builder
+# CV Hans Blok
+Online cv, gebouwd met MkDocs (macros) uit de bestanden in `docs/data/`.
 
 ## Pages
 https://hans-blok.github.io/cv/
