@@ -104,13 +104,12 @@ def generate_pdf():
             size: A4;
         }
         
-        /* Expand all engagements - show all details */
-        .engagement-details {
-            max-height: none !important;
-            overflow: visible !important;
-            padding-top: 12px !important;
+        /* Alle uitklapblokken zijn open (zie script hieronder): geen animatie, geen maximale hoogte */
+        .engagement-item::details-content {
+            block-size: auto !important;
+            transition: none !important;
         }
-        
+
         /* Hide toggle arrow */
         .engagement-toggle {
             display: none !important;
@@ -120,6 +119,7 @@ def generate_pdf():
         .engagement-summary {
             cursor: default !important;
         }
+
         
         /* Avoid page breaks inside engagements */
         .engagement-item {
@@ -214,13 +214,9 @@ def generate_pdf():
         }
     </style>
     <script>
-        // Auto-expand all engagements when page loads (before print)
+        // Alle uitklapblokken (<details>) openen voor het afdrukken
         window.addEventListener('DOMContentLoaded', function() {
-            document.querySelectorAll('.engagement-summary').forEach(summary => {
-                if (summary.getAttribute('aria-expanded') !== 'true') {
-                    summary.click();
-                }
-            });
+            document.querySelectorAll('details').forEach(d => { d.open = true; });
         });
     </script>
     </head>''')

@@ -4,6 +4,7 @@ This is the ONLY place technical logic lives for turning docs/data/**
 (plain YAML/Markdown content, safe for non-technical editors) into the
 HTML structure defined by templates/*.html (owns all CSS classes).
 """
+import re
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -24,82 +25,107 @@ def load_yaml(name):
     return yaml.safe_load((DATA_DIR / name).read_text(encoding="utf-8"))
 
 
+def load_engagement(path):
+    """One engagement from a Markdown file: YAML front matter (period,
+    organisation, role, keywords) plus `## Werkzaamheden` and
+    `## Belangrijkste prestaties` sections in the body."""
+    text = path.read_text(encoding="utf-8")
+    _, front, body = text.split("---\n", 2)
+    item = yaml.safe_load(front)
+    item["id"] = "opdracht-" + path.stem.replace("_", "-")
+    sections = {}
+    for chunk in re.split(r"^## +", body, flags=re.M)[1:]:
+        title, _, content = chunk.partition("\n")
+        sections[title.strip()] = content.strip()
+    item["activities"] = sections.get("Werkzaamheden", "")
+    item["achievements"] = sections.get("Belangrijkste prestaties", "")
+    return item
+
+
 def load_engagements():
-    """All engagement records, newest first, sorted by their explicit `order` field."""
-    eng_dir = DATA_DIR / "engagements"
-    files = sorted(
-        eng_dir.glob("*.yml"),
-        key=lambda p: yaml.safe_load(p.read_text(encoding="utf-8"))["order"],
-        reverse=True,
-    )
-    return [yaml.safe_load(f.read_text(encoding="utf-8")) for f in files]
+    """All engagements, newest first. The file name (YYYY_organisation.md)
+    is the only sort key."""
+    files = sorted((DATA_DIR / "opdrachten").glob("*.md"), reverse=True)
+    return [load_engagement(f) for f in files]
 
 
-def compute_experience_years(engagements):
-    """Years since the earliest engagement's start year - a single computed
-    number, so it never has to be hand-maintained in sync with the data."""
-    years = [e["order"] // 10000 for e in engagements if e.get("order")]
-    if not years:
-        return None
-    return datetime.now().year - min(years)
+def courses_text(group):
+    """Flat comma-separated text for one course group (name, institute, ...)."""
+    parts = []
+    for item in group["items"]:
+        parts.append(item["name"])
+        if item.get("institute"):
+            parts.append(item["institute"])
+    return ", ".join(parts)
+
+
+def expertise_tags():
+    """Deduplicated tag list from every engagement's keywords plus every
+    certification name - a single scannable summary derived entirely from
+    existing content, nothing hand-authored twice."""
+    seen = set()
+    tags = []
+
+    def add(raw):
+        tag = (raw or "").strip()
+        key = tag.lower()
+        if tag and key not in seen:
+            seen.add(key)
+            tags.append(tag)
+
+    for engagement in load_engagements():
+        for kw in (engagement.get("keywords") or "").split(","):
+            add(kw)
+    for cert in load_yaml("certifications.yml") or []:
+        add(cert.get("name", ""))
+    return tags
+
+
+def render(template, **context):
+    return jinja_env.get_template(template).render(**context)
 
 
 def define_env(env):
-    """mkdocs-macros-plugin hook: registers macros usable as {{ macro() }} in docs/*.md"""
+    """mkdocs-macros-plugin hook: registers {{ render_cv() }} for docs/cv.md.
+
+    The page layout (order, titles, which parts are collapsible and open by
+    default) comes from docs/data/cv.yml; the content from the files it names.
+    """
+
+    def inhoud(sectie):
+        soort = sectie["type"]
+        if soort == "profiel":
+            return render("personal_data.html", **load_yaml(sectie["bron"]))
+        if soort == "expertise":
+            return render("expertise_tags.html", tags=expertise_tags())
+        if soort == "tekst":
+            text = (DATA_DIR / sectie["bron"]).read_text(encoding="utf-8")
+            return f"<div class='tekstblok'>{env.render(text)}</div>"
+        if soort == "tabellen":
+            return "\n".join(
+                f"<div class=\"engagement-detail-item\"><div class=\"detail-label\">{t['label']}</div>"
+                + render("education_table.html", rows=load_yaml(t["bron"]), bold=t.get("vet", False))
+                + "</div>"
+                for t in sectie["tabellen"]
+            )
+        if soort == "cursussen":
+            groups = [{"period": g["period"], "items_text": courses_text(g)} for g in load_yaml(sectie["bron"])]
+            return render("course_table.html", groups=groups)
+        raise ValueError(f"Onbekend sectietype in cv.yml: {soort}")
+
+    def render_sectie(sectie):
+        if sectie["type"] == "opdrachten":
+            body = render("engagement_item.html", items=load_engagements(), open_eerste=sectie.get("open_eerste", 0))
+        else:
+            body = inhoud(sectie)
+            if sectie.get("inklapbaar"):
+                body = render("uitklap_sectie.html", label=sectie["label"], inhoud=body, open=sectie.get("open", False))
+        return render("sectie.html", id=sectie["id"], title=sectie["title"], inhoud=body)
 
     @env.macro
-    def render_personal_data():
-        data = load_yaml("personal-data.yml")
-        return jinja_env.get_template("personal_data.html").render(**data)
-
-    @env.macro
-    def experience_years():
-        """Years since the earliest engagement's start year. Not currently
-        wired into any template/page - available to call from docs/*.md or a
-        template (e.g. {{ experience_years() }}) if/when wanted."""
-        return compute_experience_years(load_engagements())
-
-    @env.macro
-    def render_personal_text():
-        text = (DATA_DIR / "personal-text.md").read_text(encoding="utf-8")
-        return f"<div class='tekstblok'>{env.render(text)}</div>"
-
-    @env.macro
-    def render_education_table(source, bold=False):
-        rows = load_yaml(f"{source}.yml")
-        return jinja_env.get_template("education_table.html").render(rows=rows, bold=bold)
-
-    @env.macro
-    def render_courses(source):
-        groups = load_yaml(f"{source}.yml")
-        return jinja_env.get_template("course_table.html").render(groups=groups)
-
-    @env.macro
-    def render_engagements():
-        return jinja_env.get_template("engagement_item.html").render(items=load_engagements())
-
-    @env.macro
-    def render_expertise_tags():
-        """Deduplicated tag list from every engagement's keywords plus every
-        certification name - a single scannable summary derived entirely from
-        existing content, nothing hand-authored twice."""
-        seen = set()
-        tags = []
-
-        def add(raw):
-            tag = (raw or "").strip()
-            key = tag.lower()
-            if tag and key not in seen:
-                seen.add(key)
-                tags.append(tag)
-
-        for engagement in load_engagements():
-            for kw in (engagement.get("keywords") or "").split(","):
-                add(kw)
-        for cert in load_yaml("certifications.yml") or []:
-            add(cert.get("name", ""))
-
-        return jinja_env.get_template("expertise_tags.html").render(tags=tags)
+    def render_cv():
+        secties = load_yaml("cv.yml")["sections"]
+        return "<div class='block-sep'></div>\n\n".join(render_sectie(x) for x in secties)
 
 
 def on_env(env, config, files):
@@ -109,6 +135,7 @@ def on_env(env, config, files):
     macro context.
     """
     links = load_yaml("contact.yml")
+    env.globals["site"] = load_yaml("site.yml")
     env.globals["contact_sidebar_html"] = jinja_env.get_template("contact_sidebar.html").render(links=links)
 
     # Single source of truth for "today", computed once per build, so the

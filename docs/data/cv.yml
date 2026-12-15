@@ -1,0 +1,49 @@
+# Indeling van de pagina: volgorde, titels en uitklapgedrag van alle onderdelen.
+# De inhoud zelf staat in de bronbestanden naast dit bestand.
+#
+# type:        profiel | expertise | tekst | tabellen | cursussen | opdrachten
+# inklapbaar:  true = het onderdeel is uitklapbaar, met `label` als regel die altijd zichtbaar is
+# open:        true = staat bij het openen van de pagina open (standaard: dicht)
+# open_eerste: bij `opdrachten`: aantal nieuwste opdrachten dat open staat
+sections:
+  - id: persoonlijke-gegevens
+    title: PERSOONLIJKE GEGEVENS
+    type: profiel
+    bron: personal-data.yml
+
+  - id: kernexpertise
+    title: KERNEXPERTISE
+    type: expertise            # afgeleid: trefwoorden van de opdrachten + certificeringen
+
+  - id: persoonlijk
+    title: PERSOONLIJK
+    type: tekst
+    bron: personal-text.md
+
+  - id: achtergrond
+    title: ACHTERGROND
+    type: tabellen
+    inklapbaar: true
+    label: Opleidingen en belangrijkste certificeringen
+    tabellen:
+      - {label: Opleidingen, bron: educations.yml, vet: true}
+      - {label: Belangrijkste certificeringen, bron: certifications.yml}
+
+  - id: cursussen
+    title: CURSUSSEN
+    type: cursussen
+    bron: courses.yml
+    inklapbaar: true
+    label: Bekijk gevolgde cursussen
+
+  - id: overige-cursussen
+    title: OVERIGE CURSUSSEN
+    type: cursussen
+    bron: courses-short.yml
+    inklapbaar: true
+    label: Bekijk overige cursussen
+
+  - id: werkervaring
+    title: WERKERVARING
+    type: opdrachten
+    open_eerste: 2

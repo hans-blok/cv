@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CV</title>
+<title>{{ site.page_title }}</title>
 {% for css in config.extra_css %}
 <link rel="stylesheet" href="{{ css|url }}?v={{ build_date_utc.strftime('%Y%m%d%H%M%S') }}">
 {% endfor %}
@@ -11,9 +11,9 @@
 <body>
 <div class='container'>
 <aside class="urls-sidebar">
-<div class="sidebar-logo"><img src="assets/img/logo-header.jpg" alt="Logo" class="sidebar-logo-img"/></div>
-<a href="assets/cv.pdf" class="pdf-download-btn" download="CV - Hans Blok - {{ publicatiedatum_iso }}.pdf">Download PDF</a>
-<a href="assets/cv.docx" class="pdf-download-btn" download="CV - Hans Blok - {{ publicatiedatum_spaced }}.docx">Download DOCX</a>
+<div class="sidebar-logo"><img src="{{ site.logo }}" alt="Logo" class="sidebar-logo-img"/></div>
+<a href="assets/cv.pdf" class="pdf-download-btn" download="{{ site.download_name }} - {{ publicatiedatum_iso }}.pdf">Download PDF</a>
+<a href="assets/cv.docx" class="pdf-download-btn" download="{{ site.download_name }} - {{ publicatiedatum_spaced }}.docx">Download DOCX</a>
 {{ contact_sidebar_html }}
 </aside>
 <div class='main-content'>

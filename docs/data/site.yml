@@ -1,0 +1,4 @@
+# Vaste teksten en paden van het paginaschil (overrides/main.html)
+page_title: CV
+logo: assets/img/logo-header.jpg
+download_name: CV - Hans Blok     # bestandsnaam van de downloads, de datum wordt erachter gezet

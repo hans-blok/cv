@@ -1,20 +1,38 @@
 - period: '2025'
-  items_text: Git Fundamentals, Vijfhart
+  items:
+  - {name: Git Fundamentals, institute: Vijfhart}
 - period: '2024'
-  items_text: ArchiMate® 3 training course – Foundation and Practitioner, Vijfhart, Service API Specialist Combined Certification Exam (Honors), Arcitura, Digital Transformation Specialist (Honors), Arcitura
+  items:
+  - {name: ArchiMate® 3 training course – Foundation and Practitioner, institute: Vijfhart}
+  - {name: Service API Specialist Combined Certification Exam (Honors), institute: Arcitura}
+  - {name: Digital Transformation Specialist (Honors), institute: Arcitura}
 - period: '2022'
-  items_text: Certificering SAFe® 5 Architect, Scaled Agile Inc
+  items:
+  - {name: Certificering SAFe® 5 Architect, institute: Scaled Agile Inc}
 - period: '2021'
-  items_text: Beïnvloedingsvaardigheden, Schouten en Nelissen
+  items:
+  - {name: Beïnvloedingsvaardigheden, institute: Schouten en Nelissen}
 - period: '2020'
-  items_text: Certificering SOA Design and Architecture Lab (Honors), Arcitura, Certificering SOA Gen 2, Service Technology Concepts, Arcitura, Cursus SOA Gen 2, upgrade microservices (mod 1, 3, 8), Arcitura
+  items:
+  - {name: Certificering SOA Design and Architecture Lab (Honors), institute: Arcitura}
+  - {name: 'Certificering SOA Gen 2, Service Technology Concepts', institute: Arcitura}
+  - {name: 'Cursus SOA Gen 2, upgrade microservices (mod 1, 3, 8)', institute: Arcitura}
 - period: '2019'
-  items_text: Cursus Zakelijk tekenen, Buro BRAND, Certificering SOA Professional Gen 1 (mod 1,3, 8) (Honors), Arcitura
+  items:
+  - {name: Cursus Zakelijk tekenen, institute: Buro BRAND}
+  - {name: 'Certificering SOA Professional Gen 1 (mod 1,3, 8) (Honors)', institute: Arcitura}
 - period: '2018'
-  items_text: Certificering Microservices Fundamentals, IBM Coursera, Certificering What is Data Science, IBM Coursera, Certificering Blockchain for Developers, IBM Coursera
+  items:
+  - {name: Certificering Microservices Fundamentals, institute: IBM Coursera}
+  - {name: Certificering What is Data Science, institute: IBM Coursera}
+  - {name: Certificering Blockchain for Developers, institute: IBM Coursera}
 - period: '2017'
-  items_text: Microservices and Event Driven Architecture, Xpirit, Technisch Leiderschap en vaardigheden, Cibit Academy
+  items:
+  - {name: Microservices and Event Driven Architecture, institute: Xpirit}
+  - {name: Technisch Leiderschap en vaardigheden, institute: Cibit Academy}
 - period: '2014'
-  items_text: Agile Foundation, Xebia
+  items:
+  - {name: Agile Foundation, institute: Xebia}
 - period: '2011'
-  items_text: IT-Architectuur in de praktijk, Cibit Academy
+  items:
+  - {name: IT-Architectuur in de praktijk, institute: Cibit Academy}
