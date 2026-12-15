@@ -10,6 +10,7 @@ Software levert pas waarde als de onderliggende omgeving klopt. Daarom help ik o
 Ik ondersteun het management bij het formuleren van een heldere visie en strategie voor infrastructuur. Daarbij gaat het onder andere om: het kennisniveau van beheerders op peil houden, realistische businesscases voor on prem vs private cloud vs public cloud, een flexibele informatievoorziening met containerization en een passend integratieplatform.  
 Daarnaast help ik bij het maken van duidelijke keuzes over beheer (zoals het borgen en accepteren van implementaties uit projecten) én bij het opstellen van richtlijnen voor observability & monitoring om SLA’s daadwerkelijk te realiseren.
 
-Het resultaat: een platform- en hostingarchitectuur waarmee ontwikkelteams eenvoudig kunnen uitrollen, testen en schalen – en jij als opdrachtgever grip houdt op kwaliteit, kosten en continuïteit.
+Het resultaat: een platform- en hostingarchitectuur waarmee ontwikkelteams eenvoudig kunnen uitrollen, testen en schalen, en jij als opdrachtgever grip houdt op kwaliteit, kosten en continuïteit.
 
 Meer informatie over mijn aanpak vindt u op mijn website.
+
