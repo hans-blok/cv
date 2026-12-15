@@ -21,6 +21,24 @@
                 "panel": "shared"
             },
             "detail": "Bouwt de site vanuit docs/data/ en genereert cv.pdf en cv.docx in docs/assets/."
+        },
+        {
+            "label": "Herbouw en serveer op poort 8000",
+            "type": "shell",
+            "command": "${workspaceFolder}\\rebuild-serve.ps1",
+            "options": {
+                "shell": {
+                    "executable": "powershell.exe",
+                    "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File"]
+                }
+            },
+            "problemMatcher": [],
+            "isBackground": true,
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated"
+            },
+            "detail": "Stopt processen op poort 8000, genereert PDF en DOCX opnieuw en serveert de pagina met mkdocs op poort 8000."
         }
     ]
 }
