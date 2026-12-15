@@ -1,3 +1,6 @@
+- period: '2026'
+  items:
+  - {name: Generative AI voor Architecten, institute: Capgemini Academy}
 - period: '2025'
   items:
   - {name: Git Fundamentals, institute: Vijfhart}
